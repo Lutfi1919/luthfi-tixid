@@ -72,7 +72,7 @@ class TicketController extends Controller
         ]);
         // dd($tickets);
     }
-    
+
 
     /**
      * Show the form for creating a new resource.
@@ -169,7 +169,7 @@ class TicketController extends Controller
     public function exportPdf($ticketId)
     {
         // menentukan data yang akan dikirim ke blade pdf
-        // bentuk data harus array tidak collection -> toArray()
+        // bentuk data harus array dan tidak collection -> toArray()
         $ticket = Ticket::where('id', $ticketId)->with(['schedule', 'schedule.cinema', 'schedule.movie', 'ticketPayment'])->first()->toArray();
         // menentukan nama alias variable yg akan digunakan di blade pdf
         view()->share('ticket', $ticket);
